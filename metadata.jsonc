@@ -2,6 +2,6 @@
   "$schema": "file:///D:/projects/json-schemas/metadata.json",
 
   "version": "0.0.1",
-  "match": ["*://*/*"],
+  "match": ["https://jeniex.github.io/example/*"],
   "run-at": "document-start"
 }

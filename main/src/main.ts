@@ -9,3 +9,5 @@ createApp(App).mount(
     return element;
   })(),
 );
+
+console.log('Hello world!');

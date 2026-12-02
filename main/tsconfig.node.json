@@ -26,5 +26,5 @@
     // "strictNullChecks": true
   },
 
-  "include": ["vite.config.ts"]
+  "include": ["../node_modules/@jeniex/utils/node/index.d.ts", "vite.config.ts"]
 }

@@ -1,5 +1,4 @@
 import '@jeniex/inspect';
-import { indentScript, addMetadataBlock } from '@jeniex/vite-plugins';
 import components from 'unplugin-vue-components/vite';
 import icons from 'unplugin-icons/vite';
 import iconsResolver from 'unplugin-icons/resolver';
@@ -7,6 +6,11 @@ import path from 'node:path';
 import raw from 'unplugin-raw/vite';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, type UserConfig } from 'vite';
+import { existsFolderSync } from '@jeniex/utils/node';
+import { indentScript, addMetadataBlock } from '@jeniex/vite-plugins';
+
+const nodeModulesPath = path.resolve(process.cwd(), '../../', 'node_modules');
+const standAlone = !existsFolderSync(nodeModulesPath);
 
 const script = path.basename(import.meta.dirname);
 const userJS = path.basename(path.resolve(import.meta.dirname, '..'));
@@ -21,8 +25,8 @@ const config: UserConfig = {
   build: {
     chunkSizeWarningLimit: Infinity,
 
-    sourcemap: true,
-    minify: isTemplateScript ? 'terser' : false,
+    sourcemap: standAlone ? 'inline' : true,
+    minify: isTemplateScript && !standAlone ? 'terser' : false,
 
     outDir: '../dist',
     emptyOutDir: false,
@@ -34,7 +38,7 @@ const config: UserConfig = {
 
       output: {
         format: 'esm',
-        entryFileNames: `${script}.js`,
+        entryFileNames: standAlone ? `${userJS}.user.js` : `${script}.js`,
         sourcemapBaseUrl: `http://localhost:1017/serve/${userJS}`,
       },
     },
