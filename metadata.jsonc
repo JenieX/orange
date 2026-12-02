@@ -1,0 +1,7 @@
+{
+  "$schema": "file:///D:/projects/json-schemas/metadata.json",
+
+  "version": "0.0.1",
+  "match": ["*://*/*"],
+  "run-at": "document-start"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "file:///D:/projects/json-schemas/package.json",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:inspect": "set NODE_OPTIONS=--inspect-wait=127.0.0.1:2003 && vite build",
+    "build:inspect-alt": "node --inspect-wait=127.0.0.1:2003 ../../node_modules/vite/bin/vite.js build"
+  }
+}
