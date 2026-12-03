@@ -36,6 +36,7 @@ function customizeConsole(debug = false) {
 var scriptName;
 function init_browser() {
 	return (init_browser = __esmMin((() => {
+		init_console();
 		scriptName = typeof GM === "undefined" ? "" : GM.info.script.name;
 	})))();
 }
