@@ -19,7 +19,7 @@ async function main(): Promise<void> {
   console.log('JenieX');
 
   // await sleep(1000);
-  console.log('It works!');
+  // console.log('It works!');
 
   // if (confirm('')) {
   //   const a = prompt('', '');
