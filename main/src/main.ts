@@ -10,20 +10,20 @@
 //   })(),
 // );
 
-// console.log('Hello world!');
+// ------------------------
 
-import { sleep } from '@jeniex/utils/browser';
+// import { sleep } from '@jeniex/utils/browser';
 
 async function main(): Promise<void> {
-  if (confirm('Run confirm code?')) {
-    await sleep(1000);
-    const name = prompt('Enter name', 'Adam');
+  // if (confirm('Run confirm code?')) {
+  //   await sleep(1000);
+  //   const name = prompt('Enter name', 'Adam');
 
-    if (name !== null) {
-      await sleep(1000);
-      alert(name);
-    }
-  }
+  //   if (name !== null) {
+  //     await sleep(1000);
+  //     alert(name);
+  //   }
+  // }
 
   console.log('Hello');
   console.log('JenieX');

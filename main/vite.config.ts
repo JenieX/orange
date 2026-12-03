@@ -45,7 +45,7 @@ const config: UserConfig = {
   build: {
     chunkSizeWarningLimit: Infinity,
 
-    sourcemap: standAlone ? 'inline' : true,
+    // sourcemap: standAlone ? 'inline' : true,
     minify: isTemplateScript && !standAlone ? 'terser' : false,
 
     outDir: '../dist',
@@ -64,6 +64,11 @@ const config: UserConfig = {
         // Make the output ugly but is important option to make the output behave like that of Rollup.
         // Edit: output now is the same as Rollup after using `exclude` option.
         // strictExecutionOrder: true,
+
+        // default value is `false` according to its type, but it seems like it gets changed somewhere!
+        topLevelVar: false,
+
+        comments: false,
       },
 
       treeshake: {
