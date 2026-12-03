@@ -105,6 +105,15 @@ const config: UserConfig = {
     icons({ compiler: 'vue3' }),
 
     inject(...injectConfig),
+
+    {
+      name: 'override-config',
+      config(config, env) {
+        console.log({ config, env });
+
+        return config;
+      },
+    },
   ],
 };
 
