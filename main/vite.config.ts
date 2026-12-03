@@ -20,8 +20,8 @@ const isTemplateScript = script.endsWith('-template-script');
 const injectConfig: Parameters<typeof inject> = [
   {
     alert: ['@jeniex/utils/browser', 'alert'],
-    // confirm: ['@jeniex/utils/browser', 'confirm'],
-    // prompt: ['@jeniex/utils/browser', 'prompt'],
+    confirm: ['@jeniex/utils/browser', 'confirm'],
+    prompt: ['@jeniex/utils/browser', 'prompt'],
   },
   {
     exclude: ['**/node_modules/@jeniex/utils/browser/index.js'],
