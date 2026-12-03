@@ -12,17 +12,9 @@
 // @icon           https://github.com/JenieX/assets/raw/main/icons/violentmonkey.png
 // @license        MIT
 // ==/UserScript==
-// \0rolldown/runtime.js
-var __esmMin = (fn, res, err) => () => {
-	if (err) throw err[0];
-	try {
-		return fn && (res = fn(fn = 0)), res;
-	} catch (e) {
-		throw err = [e], e;
-	}
-};
 // ../node_modules/.pnpm/@jeniex+utils@1.4.2/node_modules/@jeniex/utils/browser/index.js
 function noop() {}
+var scriptName = typeof GM === "undefined" ? "" : GM.info.script.name;
 function customizeConsole(debug = false) {
 	const base = window.console;
 	const logId = `[${scriptName}]:`;
@@ -33,21 +25,8 @@ function customizeConsole(debug = false) {
 		debug: debug ? base.log.bind(base, logId) : noop
 	};
 }
-var scriptName;
-function init_browser() {
-	return (init_browser = __esmMin((() => {
-		init_console();
-		scriptName = typeof GM === "undefined" ? "" : GM.info.script.name;
-	})))();
-}
 // src/console.ts
-var customizedConsole;
-function init_console() {
-	return (init_console = __esmMin((() => {
-		init_browser();
-		customizedConsole = customizeConsole(true);
-	})))();
-}
+var customizedConsole = customizeConsole(true);
 // src/main.ts
 async function main() {
 	customizedConsole.log("Hello");
@@ -57,12 +36,6 @@ async function main() {
 	customizedConsole.error("Error M");
 	customizedConsole.debug("debug M");
 }
-function init_main() {
-	return (init_main = __esmMin((() => {
-		init_console();
-		main().catch((exception) => {
-			alert(exception.message);
-		});
-	})))();
-}
-init_main();
+main().catch((exception) => {
+	alert(exception.message);
+});

@@ -61,26 +61,30 @@ const config: UserConfig = {
         entryFileNames: standAlone ? `${userJS}.user.js` : `${script}.js`,
         sourcemapBaseUrl: `http://localhost:1017/serve/${userJS}`,
 
-        strictExecutionOrder: true,
+        // Make the output ugly but is important option to make the output behave like that of Rollup.
+        // Edit: output now is the same as Rollup after using `exclude` option.
+        // Edit: or maybe not!
+        // strictExecutionOrder: true,
       },
 
       treeshake: {
         propertyReadSideEffects: false,
         unknownGlobalSideEffects: false,
 
-        moduleSideEffects: (filePath, external) => {
+        /* moduleSideEffects: (filePath, external) => {
           // This solves the circular dependency issue it seems, but `exclude` option should be used instead.
           // if (filePath.endsWith('console.ts')) {
           //   return false;
           // }
 
           return true;
-        },
+        }, */
       },
 
-      // transform: {
-      //   inject: injectConfig,
-      // },
+      /* transform: {
+        // Doesn't have `exclude` option
+        inject: injectConfig[0],
+      }, */
     },
   },
 
@@ -95,6 +99,7 @@ const config: UserConfig = {
     vue(),
     components({ resolvers: [iconsResolver()] }),
     icons({ compiler: 'vue3' }),
+
     inject(...injectConfig),
   ],
 };
