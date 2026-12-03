@@ -6,9 +6,9 @@ import path from 'node:path';
 import raw from 'unplugin-raw/vite';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, type UserConfig } from 'vite';
-import { existsFolderSync } from '@jeniex/utils/node';
+import { existsFolderSync, existsFileSync } from '@jeniex/utils/node';
 import { indentScript, addMetadataBlock } from '@jeniex/vite-plugins';
-// import { injectPlugin } from 'rolldown/plugins';
+import { injectPlugin as inject } from 'rolldown/plugins';
 
 const nodeModulesPath = path.resolve(process.cwd(), '../../', 'node_modules');
 const standAlone = !existsFolderSync(nodeModulesPath);
@@ -16,6 +16,21 @@ const standAlone = !existsFolderSync(nodeModulesPath);
 const script = path.basename(import.meta.dirname);
 const userJS = path.basename(path.resolve(import.meta.dirname, '..'));
 const isTemplateScript = script.endsWith('-template-script');
+
+const injectConfig: Record<string, string | [string, string]> = {
+  // exclude: ['**/node_modules/@jeniex/utils/browser/index.js'],
+  // alert: ['@jeniex/utils/browser', 'alert'],
+  // confirm: ['@jeniex/utils/browser', 'confirm'],
+  // prompt: ['@jeniex/utils/browser', 'prompt'],
+};
+
+const customConsolePath = path.resolve(import.meta.dirname, 'src/console.ts');
+
+if (existsFileSync(customConsolePath)) {
+  injectConfig.console = [customConsolePath, 'customizedConsole'];
+} else {
+  console.warn('"console.ts" file is missing.');
+}
 
 const config: UserConfig = {
   root: path.resolve(import.meta.dirname),
@@ -26,7 +41,7 @@ const config: UserConfig = {
   build: {
     chunkSizeWarningLimit: Infinity,
 
-    sourcemap: standAlone ? 'inline' : true,
+    // sourcemap: standAlone ? 'inline' : true,
     minify: isTemplateScript && !standAlone ? 'terser' : false,
 
     outDir: '../dist',
@@ -41,12 +56,25 @@ const config: UserConfig = {
         format: 'esm',
         entryFileNames: standAlone ? `${userJS}.user.js` : `${script}.js`,
         sourcemapBaseUrl: `http://localhost:1017/serve/${userJS}`,
+
+        strictExecutionOrder: true,
       },
 
       treeshake: {
         propertyReadSideEffects: false,
         unknownGlobalSideEffects: false,
-        // moduleSideEffects: true,
+
+        moduleSideEffects: (filePath, external) => {
+          // if (filePath.endsWith('console.ts')) {
+          //   return false;
+          // }
+
+          return true;
+        },
+      },
+
+      transform: {
+        inject: injectConfig,
       },
     },
   },
@@ -62,6 +90,7 @@ const config: UserConfig = {
     vue(),
     components({ resolvers: [iconsResolver()] }),
     icons({ compiler: 'vue3' }),
+    // inject(injectConfig),
   ],
 };
 

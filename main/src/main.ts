@@ -20,6 +20,16 @@ async function main(): Promise<void> {
 
   await sleep(1000);
   console.log('It works!');
+
+  if (confirm('')) {
+    const a = prompt('', '');
+    console.log(a);
+  }
+
+  console.warn('warn M');
+  console.error('Error M');
+
+  console.debug('debug M');
 }
 
 main().catch((exception) => {
