@@ -8,6 +8,7 @@ import vue from '@vitejs/plugin-vue';
 import { defineConfig, type UserConfig } from 'vite';
 import { existsFolderSync } from '@jeniex/utils/node';
 import { indentScript, addMetadataBlock } from '@jeniex/vite-plugins';
+// import { injectPlugin } from 'rolldown/plugins';
 
 const nodeModulesPath = path.resolve(process.cwd(), '../../', 'node_modules');
 const standAlone = !existsFolderSync(nodeModulesPath);
@@ -40,6 +41,12 @@ const config: UserConfig = {
         format: 'esm',
         entryFileNames: standAlone ? `${userJS}.user.js` : `${script}.js`,
         sourcemapBaseUrl: `http://localhost:1017/serve/${userJS}`,
+      },
+
+      treeshake: {
+        propertyReadSideEffects: false,
+        unknownGlobalSideEffects: false,
+        // moduleSideEffects: true,
       },
     },
   },
