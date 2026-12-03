@@ -65,6 +65,7 @@ const config: UserConfig = {
         unknownGlobalSideEffects: false,
 
         moduleSideEffects: (filePath, external) => {
+          // This solves the Circular dependency issue it seems, but `exclude` option should be used instead.
           // if (filePath.endsWith('console.ts')) {
           //   return false;
           // }
@@ -73,9 +74,9 @@ const config: UserConfig = {
         },
       },
 
-      transform: {
-        inject: injectConfig,
-      },
+      // transform: {
+      //   inject: injectConfig,
+      // },
     },
   },
 
@@ -90,7 +91,9 @@ const config: UserConfig = {
     vue(),
     components({ resolvers: [iconsResolver()] }),
     icons({ compiler: 'vue3' }),
-    // inject(injectConfig),
+    inject(injectConfig, {
+      // exclude: ['**/node_modules/@jeniex/utils/browser/index.js'],
+    }),
   ],
 };
 

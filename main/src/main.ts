@@ -12,19 +12,19 @@
 
 // console.log('Hello world!');
 
-import { sleep } from '@jeniex/utils/browser';
+// import { sleep } from '@jeniex/utils/browser';
 
 async function main(): Promise<void> {
   console.log('Hello');
   console.log('JenieX');
 
-  await sleep(1000);
+  // await sleep(1000);
   console.log('It works!');
 
-  if (confirm('')) {
-    const a = prompt('', '');
-    console.log(a);
-  }
+  // if (confirm('')) {
+  //   const a = prompt('', '');
+  //   console.log(a);
+  // }
 
   console.warn('warn M');
   console.error('Error M');

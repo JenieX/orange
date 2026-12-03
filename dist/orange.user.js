@@ -23,16 +23,6 @@ var __esmMin = (fn, res, err) => () => {
 };
 // ../node_modules/.pnpm/@jeniex+utils@1.4.2/node_modules/@jeniex/utils/browser/index.js
 function noop() {}
-/**
-* A wrapper around `setTimeout`.
-*
-* @category Promise
-*/
-async function sleep(milliSeconds) {
-	return new Promise((resolve) => {
-		setTimeout(resolve, milliSeconds);
-	});
-}
 function customizeConsole(debug = false) {
 	const base = window.console;
 	const logId = `[${scriptName}]:`;
@@ -46,7 +36,6 @@ function customizeConsole(debug = false) {
 var scriptName;
 function init_browser() {
 	return (init_browser = __esmMin((() => {
-		init_console();
 		scriptName = typeof GM === "undefined" ? "" : GM.info.script.name;
 	})))();
 }
@@ -62,12 +51,7 @@ function init_console() {
 async function main() {
 	customizedConsole.log("Hello");
 	customizedConsole.log("JenieX");
-	await sleep(1e3);
 	customizedConsole.log("It works!");
-	if (confirm("")) {
-		const a = prompt("", "");
-		customizedConsole.log(a);
-	}
 	customizedConsole.warn("warn M");
 	customizedConsole.error("Error M");
 	customizedConsole.debug("debug M");
@@ -75,7 +59,6 @@ async function main() {
 function init_main() {
 	return (init_main = __esmMin((() => {
 		init_console();
-		init_browser();
 		main().catch((exception) => {
 			alert(exception.message);
 		});
