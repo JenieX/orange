@@ -17,17 +17,21 @@ const script = path.basename(import.meta.dirname);
 const userJS = path.basename(path.resolve(import.meta.dirname, '..'));
 const isTemplateScript = script.endsWith('-template-script');
 
-const injectConfig: Record<string, string | [string, string]> = {
-  // exclude: ['**/node_modules/@jeniex/utils/browser/index.js'],
-  // alert: ['@jeniex/utils/browser', 'alert'],
-  // confirm: ['@jeniex/utils/browser', 'confirm'],
-  // prompt: ['@jeniex/utils/browser', 'prompt'],
-};
+const injectConfig: Parameters<typeof inject> = [
+  {
+    // alert: ['@jeniex/utils/browser', 'alert'],
+    // confirm: ['@jeniex/utils/browser', 'confirm'],
+    // prompt: ['@jeniex/utils/browser', 'prompt'],
+  },
+  {
+    // exclude: ['**/node_modules/@jeniex/utils/browser/index.js'],
+  },
+];
 
 const customConsolePath = path.resolve(import.meta.dirname, 'src/console.ts');
 
 if (existsFileSync(customConsolePath)) {
-  injectConfig.console = [customConsolePath, 'customizedConsole'];
+  injectConfig[0].console = [customConsolePath, 'customizedConsole'];
 } else {
   console.warn('"console.ts" file is missing.');
 }
@@ -65,7 +69,7 @@ const config: UserConfig = {
         unknownGlobalSideEffects: false,
 
         moduleSideEffects: (filePath, external) => {
-          // This solves the Circular dependency issue it seems, but `exclude` option should be used instead.
+          // This solves the circular dependency issue it seems, but `exclude` option should be used instead.
           // if (filePath.endsWith('console.ts')) {
           //   return false;
           // }
@@ -91,9 +95,7 @@ const config: UserConfig = {
     vue(),
     components({ resolvers: [iconsResolver()] }),
     icons({ compiler: 'vue3' }),
-    inject(injectConfig, {
-      // exclude: ['**/node_modules/@jeniex/utils/browser/index.js'],
-    }),
+    inject(...injectConfig),
   ],
 };
 
