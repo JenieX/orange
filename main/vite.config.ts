@@ -7,14 +7,22 @@ import type { OutputOptions } from 'rolldown';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, type UserConfig } from 'vite';
 import { createViteConfig } from '@jeniex/create-vite-config';
+import path from 'node:path';
+
+const root = import.meta.dirname;
+// const script = path.basename(root);
+const userJS = path.basename(path.resolve(root, '..'));
 
 const config: UserConfig = {
-  ...createViteConfig(import.meta.dirname),
+  ...createViteConfig(root),
 };
 
 (config.build!.rolldownOptions!.output as OutputOptions).sourcemapExcludeSources = true;
 
 config.build!.sourcemap = true;
+(
+  config.build!.rolldownOptions!.output as OutputOptions
+).sourcemapBaseUrl = `https://raw.githubusercontent.com/JenieX/${userJS}/refs/heads/main/dist`;
 
 config.plugins!.push(
   raw(),

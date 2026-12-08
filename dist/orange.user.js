@@ -46,4 +46,4 @@ main().catch((exception) => {
 	alert(exception.message);
 });
 
-//# sourceMappingURL=http://localhost:1017/serve/orange/orange.user.js.map
+//# sourceMappingURL=https://raw.githubusercontent.com/JenieX/orange/refs/heads/main/dist/orange.user.js.map
