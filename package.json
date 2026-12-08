@@ -12,6 +12,7 @@
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/tsconfig": "^0.9.1",
+    "rolldown": "^1.4.0",
     "terser": "^5.51.4",
     "unplugin-icons": "^24.0.0",
     "unplugin-raw": "^0.8.0",
