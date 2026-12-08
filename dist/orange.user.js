@@ -34,8 +34,8 @@ function customizeConsole(debug = false) {
 }
 // src/console.ts
 const debug = true;
-customizedConsole.log({ debug });
 const customizedConsole = customizeConsole(debug);
+customizedConsole.log({ debug });
 customizedConsole.log({ customizedConsole });
 // src/main.ts
 async function main() {
