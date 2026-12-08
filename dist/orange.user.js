@@ -33,7 +33,10 @@ function customizeConsole(debug = false) {
 	};
 }
 // src/console.ts
-const customizedConsole = customizeConsole(true);
+const debug = true;
+customizedConsole.log({ debug });
+const customizedConsole = customizeConsole(debug);
+customizedConsole.log({ customizedConsole });
 // src/main.ts
 async function main() {
 	customizedConsole.log("Hello");
