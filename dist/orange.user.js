@@ -3,12 +3,12 @@
 // @version        0.0.1
 // @match          https://jeniex.github.io/example/*
 // @run-at         document-start
-// @namespace      https://github.com/JenieX/user-js-work
+// @namespace      https://github.com/JenieX/user-js-orange
 // @author         JenieX
-// @supportURL     https://github.com/JenieX/user-js-work/issues
-// @homepageURL    https://github.com/JenieX/user-js-work/tree/main/orange
-// @updateURL      https://github.com/JenieX/user-js-work/raw/refs/heads/main/orange/dist/orange.meta.js
-// @downloadURL    https://github.com/JenieX/user-js-work/raw/refs/heads/main/orange/dist/orange.user.js
+// @supportURL     https://github.com/JenieX/user-js-orange/issues
+// @homepageURL    https://github.com/JenieX/user-js-orange/tree/main/orange
+// @updateURL      https://github.com/JenieX/user-js-orange/raw/refs/heads/main/orange/dist/orange.meta.js
+// @downloadURL    https://github.com/JenieX/user-js-orange/raw/refs/heads/main/orange/dist/orange.user.js
 // @icon           https://github.com/JenieX/assets/raw/main/icons/violentmonkey.png
 // @license        MIT
 // ==/UserScript==
@@ -33,10 +33,7 @@ function customizeConsole(debug = false) {
 	};
 }
 // src/console.ts
-const debug = true;
-const customizedConsole = customizeConsole(debug);
-customizedConsole.log({ debug });
-customizedConsole.log({ customizedConsole });
+const customizedConsole = customizeConsole(true);
 // src/main.ts
 async function main() {
 	customizedConsole.log("Hello");
